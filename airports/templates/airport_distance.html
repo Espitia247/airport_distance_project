@@ -1,0 +1,253 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airport Distance Calculator</title>
+  <meta name="description" content="Calcula la distancia entre aeropuertos usando códigos IATA con precisión global." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+</head>
+<body>
+
+  <!-- ── Animated Background ───────────────────────────────── -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-gradient"></div>
+    <div class="bg-orb bg-orb--1"></div>
+    <div class="bg-orb bg-orb--2"></div>
+    <div class="bg-orb bg-orb--3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <main class="main-wrapper">
+
+    <!-- ── Header ──────────────────────────────────────────── -->
+    <header class="site-header">
+      <div class="logo-wrap" aria-hidden="true">
+        <!-- Airplane SVG icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+        </svg>
+      </div>
+      <span class="brand-label">Global Flight Intelligence</span>
+      <h1>Airport <span>Distance</span><br>Calculator</h1>
+      <p>Calcula con precisión la distancia entre cualquier<br>par de aeropuertos del mundo usando códigos IATA</p>
+    </header>
+
+    <!-- ── Form Card ────────────────────────────────────────── -->
+    <section class="glass-card" aria-label="Formulario de cálculo">
+      <form method="POST" action="" novalidate>
+        {% csrf_token %}
+
+        <div class="form-row">
+
+          <!-- Origin input -->
+          <div class="input-group">
+            <label for="aeropuerto_origen" class="input-label">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true" style="vertical-align:-1px;margin-right:4px">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+              Aeropuerto Origen
+            </label>
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="aeropuerto_origen"
+                name="aeropuerto_origen"
+                class="input-iata"
+                placeholder="BOG"
+                maxlength="3"
+                value="{{ aeropuerto_origen }}"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+              <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+            </div>
+            <span class="input-hint">Ej: BOG, JFK, MAD, LHR</span>
+          </div>
+
+          <!-- Plane separator -->
+          <div class="route-sep" aria-hidden="true">
+            <div class="route-sep-inner">
+              <svg viewBox="0 0 24 24">
+                <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Destination input -->
+          <div class="input-group">
+            <label for="aeropuerto_destino" class="input-label">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true" style="vertical-align:-1px;margin-right:4px">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+              Aeropuerto Destino
+            </label>
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="aeropuerto_destino"
+                name="aeropuerto_destino"
+                class="input-iata"
+                placeholder="MEX"
+                maxlength="3"
+                value="{{ aeropuerto_destino }}"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+              <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+            </div>
+            <span class="input-hint">Ej: MEX, NRT, DXB, SYD</span>
+          </div>
+
+        </div>
+
+        <button type="submit" class="btn-submit">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+          </svg>
+          Calcular Distancia
+        </button>
+
+      </form>
+
+      <div class="iata-link-wrap">
+        <a href="{% static 'pdf/Codigos IATA Aeropuertos.pdf' %}" target="_blank" rel="noopener noreferrer" class="btn-iata">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+          </svg>
+          Ver códigos IATA de aeropuertos
+        </a>
+      </div>
+    </section>
+
+    <!-- ── Error Alert ───────────────────────────────────────── -->
+    {% if error %}
+    <div class="alert-error" role="alert">
+      <svg class="alert-error-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+      </svg>
+      <div class="alert-error-content">
+        <div class="alert-error-title">Error al calcular</div>
+        <div class="alert-error-msg">{{ error }}</div>
+      </div>
+      <button class="btn-alert-close" onclick="this.closest('.alert-error').remove()" aria-label="Cerrar alerta">✕</button>
+    </div>
+    {% endif %}
+
+    <!-- ── Result Card ───────────────────────────────────────── -->
+    {% if resultado %}
+    <section class="glass-card result-card" aria-label="Resultados del cálculo">
+
+      <div class="result-header">
+        <span class="result-header-badge" aria-hidden="true"></span>
+        <h2>Resultados del Cálculo</h2>
+      </div>
+
+      <!-- Route visualization -->
+      <div class="route-display">
+
+        <div class="airport-card airport-card--origin">
+          <div class="airport-role">Origen</div>
+          <div class="airport-code">{{ resultado.aeropuerto_origen.codigo }}</div>
+          <div class="airport-name">{{ resultado.aeropuerto_origen.nombre }}</div>
+          <div class="airport-location">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+            {{ resultado.aeropuerto_origen.ciudad }}, {{ resultado.aeropuerto_origen.pais }}
+          </div>
+        </div>
+
+        <div class="flight-path-vis" aria-hidden="true">
+          <div class="fp-line"></div>
+          <div class="fp-plane">
+            <svg viewBox="0 0 24 24">
+              <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+            </svg>
+          </div>
+          <div class="fp-line"></div>
+        </div>
+
+        <div class="airport-card airport-card--dest">
+          <div class="airport-role">Destino</div>
+          <div class="airport-code">{{ resultado.aeropuerto_destino.codigo }}</div>
+          <div class="airport-name">{{ resultado.aeropuerto_destino.nombre }}</div>
+          <div class="airport-location">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+            {{ resultado.aeropuerto_destino.ciudad }}, {{ resultado.aeropuerto_destino.pais }}
+          </div>
+        </div>
+
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="distances-label">Distancias Calculadas</div>
+
+      <div class="distances-grid">
+
+        <!-- Kilómetros -->
+        <div class="dist-cell dist-cell--km dist-cell--featured">
+          <div class="dist-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+          </div>
+          <div class="dist-cell-info">
+            <div class="dist-value">{{ resultado.distancia_km }}</div>
+            <div class="dist-unit">Kilómetros</div>
+          </div>
+        </div>
+
+        <!-- Millas -->
+        <div class="dist-cell dist-cell--mi">
+          <div class="dist-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/>
+            </svg>
+          </div>
+          <div class="dist-cell-info">
+            <div class="dist-value">{{ resultado.distancia_millas }}</div>
+            <div class="dist-unit">Millas</div>
+          </div>
+        </div>
+
+        <!-- Millas Náuticas -->
+        <div class="dist-cell dist-cell--nm">
+          <div class="dist-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 3L3 10.53v.98l6.84 2.65L12.48 21h.98L21 3z"/>
+            </svg>
+          </div>
+          <div class="dist-cell-info">
+            <div class="dist-value">{{ resultado.distancia_millas_nauticas }}</div>
+            <div class="dist-unit">Millas Náuticas</div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+    {% endif %}
+
+    <!-- ── Footer ───────────────────────────────────────────── -->
+    <footer class="site-footer">
+      <span aria-hidden="true">✦</span>&nbsp; Airport Distance Calculator &nbsp;<span aria-hidden="true">✦</span>
+    </footer>
+
+  </main>
+
+</body>
+</html>
